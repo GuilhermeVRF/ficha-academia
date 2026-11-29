@@ -8,6 +8,9 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.models import Exercise, ExerciseSnapshot
 
+STRENGTH_FIELDS = ("weight_kg", "reps")
+CARDIO_FIELDS = ("minutes", "distance_km")
+
 
 def record_snapshot(session: Session, exercise: Exercise, today: date | None = None) -> None:
     """Store the exercise's current sets as the snapshot for today.
@@ -42,8 +45,13 @@ def local_today() -> date:
 
 
 def serialize_sets(exercise: Exercise) -> list[dict]:
-    """Convert ORM sets into the JSON shape stored in snapshots."""
-    return [{"weight_kg": item.weight_kg, "reps": item.reps} for item in exercise.sets]
+    """Convert ORM sets into the JSON shape stored in snapshots.
+
+    Strength sets keep the original two-field shape so existing snapshots still
+    compare equal and no duplicate history point appears after an upgrade.
+    """
+    fields = CARDIO_FIELDS if exercise.kind == "cardio" else STRENGTH_FIELDS
+    return [{field: getattr(item, field) for field in fields} for item in exercise.sets]
 
 
 def _find_snapshot(session: Session, exercise_id: str, day: date) -> ExerciseSnapshot | None:

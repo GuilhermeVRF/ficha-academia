@@ -59,6 +59,8 @@ Bent_Over_Two-Arm_Long_Bar_Row	Remada cavalinho
 Bent_Over_Two-Dumbbell_Row	Remada curvada com halteres
 Bent_Over_Two-Dumbbell_Row_With_Palms_In	Remada curvada com halteres (pegada neutra)
 Bent_Press	Bent press
+Bicycling	Ciclismo
+Bicycling_Stationary	Bicicleta ergométrica
 Board_Press	Supino com tábua
 Body-Up	Body-up
 Body_Tricep_Press	Extensão de tríceps com peso corporal
@@ -186,6 +188,7 @@ EZ-Bar_Skullcrusher	Tríceps testa com barra W
 Elbow_to_Knee	Cotovelo no joelho
 Elevated_Back_Lunge	Afundo reverso elevado
 Elevated_Cable_Rows	Remada no cabo elevada
+Elliptical_Trainer	Elíptico
 Extended_Range_One-Arm_Kettlebell_Floor_Press	Supino no chão unilateral com kettlebell (amplitude estendida)
 External_Rotation	Rotação externa
 External_Rotation_with_Cable	Rotação externa no cabo
@@ -255,6 +258,7 @@ JM_Press	JM press
 Jackknife_Sit-Up	Abdominal canivete
 Janda_Sit-Up	Abdominal Janda
 Jefferson_Squats	Agachamento Jefferson
+Jogging_Treadmill	Trote na esteira
 Kettlebell_Arnold_Press	Desenvolvimento Arnold com kettlebell
 Kettlebell_Dead_Clean	Dead clean com kettlebell
 Kettlebell_Figure_8	Oito com kettlebell
@@ -382,6 +386,7 @@ Preacher_Curl	Rosca Scott
 Preacher_Hammer_Dumbbell_Curl	Rosca Scott martelo com halter
 Press_Sit-Up	Abdominal com supino
 Prone_Manual_Hamstring	Flexora manual de bruços
+Prowler_Sprint	Tiro com trenó (prowler)
 Pull_Through	Pull through no cabo
 Pullups	Barra fixa
 Push-Up_Wide	Flexão aberta
@@ -392,6 +397,7 @@ Pushups	Flexão de braços
 Pushups_Close_and_Wide_Hand_Positions	Flexão (mãos fechadas e abertas)
 Rack_Pull_with_Bands	Rack pull com elásticos
 Rack_Pulls	Rack pull
+Recumbent_Bike	Bicicleta horizontal
 Reverse_Band_Bench_Press	Supino com elástico reverso
 Reverse_Band_Box_Squat	Box squat com elástico reverso
 Reverse_Band_Deadlift	Levantamento terra com elástico reverso
@@ -415,7 +421,10 @@ Rocky_Pull-Ups_Pulldowns	Barra fixa / puxada Rocky
 Romanian_Deadlift	Levantamento terra romeno
 Rope_Climb	Subida na corda
 Rope_Crunch	Abdominal na corda
+Rope_Jumping	Pular corda
 Rope_Straight-Arm_Pulldown	Pulldown com corda (braços estendidos)
+Rowing_Stationary	Remo ergômetro
+Running_Treadmill	Corrida na esteira
 Russian_Twist	Rotação russa
 Scapular_Pull-Up	Barra fixa escapular
 Seated_Band_Hamstring_Curl	Flexora sentado com elástico
@@ -461,6 +470,7 @@ Single-Leg_Leg_Extension	Cadeira extensora unilateral
 Single_Dumbbell_Raise	Elevação frontal com um halter
 Single_Leg_Glute_Bridge	Ponte de glúteo unilateral
 Sit-Up	Abdominal completo (sit-up)
+Skating	Patinação
 Sled_Overhead_Backward_Walk	Caminhada para trás com trenó (overhead)
 Sled_Overhead_Triceps_Extension	Tríceps overhead no trenó
 Sled_Reverse_Flye	Crucifixo inverso no trenó
@@ -495,6 +505,7 @@ Squat_Jerk	Squat jerk
 Squat_with_Bands	Agachamento com elásticos
 Squat_with_Chains	Agachamento com correntes
 Squat_with_Plate_Movers	Agachamento com movimentação de anilhas
+Stairmaster	Escada ergométrica (stairmaster)
 Standing_Alternating_Dumbbell_Press	Desenvolvimento alternado em pé com halteres
 Standing_Barbell_Calf_Raise	Panturrilha em pé com barra
 Standing_Barbell_Press_Behind_Neck	Desenvolvimento por trás da nuca em pé
@@ -530,6 +541,7 @@ Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl	Rosca de punho por trás da
 Standing_Rope_Crunch	Abdominal em pé na corda
 Standing_Towel_Triceps_Extension	Tríceps em pé com toalha
 Step-up_with_Knee_Raise	Subida no banco com elevação de joelho
+Step_Mill	Simulador de escada (step mill)
 Stiff-Legged_Barbell_Deadlift	Stiff com barra
 Stiff-Legged_Dumbbell_Deadlift	Stiff com halteres
 Stiff_Leg_Barbell_Good_Morning	Bom dia com pernas estendidas
@@ -550,6 +562,7 @@ T-Bar_Row_with_Handle	Remada cavalinho com pegador
 Tate_Press	Tate press
 Thigh_Abductor	Cadeira abdutora
 Thigh_Adductor	Cadeira adutora
+Trail_Running_Walking	Corrida ou caminhada em trilha
 Trap_Bar_Deadlift	Levantamento terra com barra hexagonal
 Tricep_Dumbbell_Kickback	Tríceps coice com halter
 Triceps_Overhead_Extension_with_Rope	Tríceps francês com corda
@@ -567,6 +580,7 @@ Upright_Barbell_Row	Remada alta com barra
 Upright_Cable_Row	Remada alta no cabo
 V-Bar_Pulldown	Puxada com triângulo
 V-Bar_Pullup	Barra fixa com triângulo
+Walking_Treadmill	Caminhada na esteira
 Weighted_Bench_Dip	Mergulho no banco com peso
 Weighted_Jump_Squat	Agachamento com salto com peso
 Weighted_Pull_Ups	Barra fixa com peso

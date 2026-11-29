@@ -14,16 +14,16 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 
-from app.services.catalog import CATALOG_FILE as OUTPUT, search_key  # noqa: E402
+from app.services.catalog import CARDIO_GROUP, CATALOG_FILE as OUTPUT, search_key  # noqa: E402
 
 SOURCE_COMMIT = "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5"
 SOURCE_URL = f"https://raw.githubusercontent.com/yuhonas/free-exercise-db/{SOURCE_COMMIT}/dist/exercises.json"
 IMAGE_BASE = f"https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@{SOURCE_COMMIT}/exercises/"
 
-KEPT_CATEGORIES = {"strength", "powerlifting"}
+KEPT_CATEGORIES = {"strength", "powerlifting", "cardio"}
 SKIPPED_EQUIPMENT = {"bands", "medicine ball", "exercise ball", "foam roll"}
 
-# The dataset's 17 muscles folded into the groups people pick in a gym.
+# The dataset's 17 muscles folded into the groups people pick in a gym (cardio gets its own group).
 MUSCLE_GROUPS = {
     "chest": "peito",
     "lats": "costas",
@@ -72,7 +72,7 @@ def main() -> None:
 
 
 def _is_gym_exercise(item: dict) -> bool:
-    """Strength work with common gym equipment and at least one photo."""
+    """Strength or cardio work with common gym equipment and at least one photo."""
     return (
         item["category"] in KEPT_CATEGORIES
         and item.get("equipment") not in SKIPPED_EQUIPMENT
@@ -87,7 +87,7 @@ def _convert(item: dict, names_pt: dict[str, str]) -> dict:
         "id": item["id"],
         "name_pt": name_pt,
         "name_en": item["name"],
-        "muscle_group": MUSCLE_GROUPS[item["primaryMuscles"][0]],
+        "muscle_group": CARDIO_GROUP if item["category"] == "cardio" else MUSCLE_GROUPS[item["primaryMuscles"][0]],
         "equipment": EQUIPMENT_PT[item.get("equipment")],
         "images": [IMAGE_BASE + path for path in item["images"][:2]],
         "search_text": search_key(f"{name_pt} {item['name']}"),

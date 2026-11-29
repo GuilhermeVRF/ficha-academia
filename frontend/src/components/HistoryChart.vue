@@ -11,12 +11,19 @@ import {
 import { computed } from 'vue'
 import { Line } from 'vue-chartjs'
 import { formatSets, formatWeight } from '@/lib/format'
-import type { HistoryPoint } from '@/types'
+import type { ExerciseKind, HistoryPoint } from '@/types'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip)
 ChartJS.defaults.font.family = getComputedStyle(document.body).fontFamily
 
-const props = defineProps<{ points: HistoryPoint[] }>()
+const props = defineProps<{ points: HistoryPoint[]; kind: ExerciseKind }>()
+
+/** Strength charts the heaviest set; cardio charts the total time of the day. */
+const metric = computed(() =>
+  props.kind === 'cardio'
+    ? { label: 'Tempo total', unit: 'min', value: (point: HistoryPoint) => point.minutes }
+    : { label: 'Carga máx.', unit: 'kg', value: (point: HistoryPoint) => point.max_weight_kg },
+)
 
 // Chart.js paints on canvas, so it reads the theme tokens instead of using CSS classes.
 const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -31,8 +38,8 @@ const data = computed(() => ({
   labels: props.points.map((point) => formatDate(point.date)),
   datasets: [
     {
-      label: 'Carga máx.',
-      data: props.points.map((point) => point.max_weight_kg),
+      label: metric.value.label,
+      data: props.points.map(metric.value.value),
       borderColor: SERIES_COLOR,
       backgroundColor: SERIES_COLOR,
       borderWidth: 2,
@@ -46,7 +53,7 @@ const data = computed(() => ({
   ],
 }))
 
-const options: ChartOptions<'line'> = {
+const options = computed<ChartOptions<'line'>>(() => ({
   responsive: true,
   maintainAspectRatio: false,
   interaction: { mode: 'index', intersect: false },
@@ -60,7 +67,7 @@ const options: ChartOptions<'line'> = {
       callbacks: {
         label: (item) => {
           const point = props.points[item.dataIndex]
-          return [`${formatWeight(point.max_weight_kg)} kg`, formatSets(point.sets)]
+          return [`${formatWeight(metric.value.value(point))} ${metric.value.unit}`, formatSets(point.sets, props.kind)]
         },
       },
     },
@@ -70,10 +77,10 @@ const options: ChartOptions<'line'> = {
     y: {
       grid: { color: GRID },
       border: { display: false },
-      ticks: { color: MUTED_TEXT, callback: (value) => `${value} kg` },
+      ticks: { color: MUTED_TEXT, callback: (value) => `${value} ${metric.value.unit}` },
     },
   },
-}
+}))
 
 function formatDate(isoDate: string) {
   const [year, month, day] = isoDate.split('-')
@@ -83,6 +90,6 @@ function formatDate(isoDate: string) {
 
 <template>
   <div class="h-56">
-    <Line :data="data" :options="options" aria-label="Evolução da carga máxima" role="img" />
+    <Line :data="data" :options="options" :aria-label="`Evolução: ${metric.label.toLowerCase()}`" role="img" />
   </div>
 </template>

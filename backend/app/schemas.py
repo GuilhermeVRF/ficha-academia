@@ -7,6 +7,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, PlainSerialize
 
 PlateColor = Literal["red", "blue", "yellow", "green", "white"]
 PLATE_COLORS: tuple[PlateColor, ...] = ("red", "blue", "yellow", "green", "white")
+ExerciseKind = Literal["strength", "cardio"]
 
 # The database stores naive UTC; always send it with an explicit offset so clients show local time.
 UtcDatetime = Annotated[
@@ -16,12 +17,14 @@ UtcDatetime = Annotated[
 
 
 class SetData(BaseModel):
-    """One set as exchanged with the client."""
+    """One set as exchanged with the client: load × reps, or minutes and distance for cardio."""
 
     model_config = ConfigDict(from_attributes=True)
 
-    weight_kg: float = Field(ge=0, le=2000)
-    reps: int = Field(ge=0, le=1000)
+    weight_kg: float = Field(default=0, ge=0, le=2000)
+    reps: int = Field(default=0, ge=0, le=1000)
+    minutes: float = Field(default=0, ge=0, le=1440)
+    distance_km: float = Field(default=0, ge=0, le=1000)
 
 
 class ExerciseOut(BaseModel):
@@ -34,6 +37,7 @@ class ExerciseOut(BaseModel):
     position: int
     notes: str
     rest_seconds: int | None
+    kind: ExerciseKind = "strength"
     sets: list[SetData]
     catalog_id: str | None = None
     images: list[str] = []
@@ -74,6 +78,8 @@ class ExerciseCreate(BaseModel):
     sets: list[SetData] = Field(max_length=50)
     notes: str = ""
     rest_seconds: int | None = None
+    # Taken from the library entry when omitted.
+    kind: ExerciseKind | None = None
     catalog_id: str | None = Field(default=None, max_length=80)
 
 
@@ -84,6 +90,7 @@ class ExerciseUpdate(BaseModel):
     notes: str | None = None
     rest_seconds: int | None = None
     workout_id: str | None = None
+    kind: ExerciseKind | None = None
     catalog_id: str | None = Field(default=None, max_length=80)
 
 
@@ -106,6 +113,8 @@ class HistoryPoint(BaseModel):
     sets: list[SetData]
     max_weight_kg: float
     volume_kg: float
+    minutes: float = 0
+    distance_km: float = 0
 
 
 MIN_PASSWORD_LENGTH = 8
@@ -150,7 +159,7 @@ class InviteOut(BaseModel):
 
 
 MuscleGroup = Literal[
-    "peito", "costas", "ombros", "biceps", "triceps", "antebraco", "pernas", "gluteos", "panturrilha", "abdomen"
+    "peito", "costas", "ombros", "biceps", "triceps", "antebraco", "pernas", "gluteos", "panturrilha", "abdomen", "cardio"
 ]
 
 
@@ -187,6 +196,8 @@ class SessionSetData(BaseModel):
     set_index: int = Field(ge=0, le=100)
     weight_kg: float = Field(ge=0, le=2000)
     reps: int = Field(ge=0, le=1000)
+    minutes: float = Field(default=0, ge=0, le=1440)
+    distance_km: float = Field(default=0, ge=0, le=1000)
     done: bool
 
 

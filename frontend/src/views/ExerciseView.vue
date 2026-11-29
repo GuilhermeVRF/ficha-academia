@@ -6,7 +6,7 @@ import HistoryChart from '@/components/HistoryChart.vue'
 import Stepper from '@/components/Stepper.vue'
 import { request } from '@/lib/api'
 import { formatLongDate } from '@/lib/dates'
-import { formatSets } from '@/lib/format'
+import { DEFAULT_CARDIO_SET, DISTANCE_STEP_KM, formatSets, sameSet } from '@/lib/format'
 import { DEFAULT_REST_SECONDS } from '@/stores/session'
 import { useRoutineStore } from '@/stores/routine'
 import { useUiStore } from '@/stores/ui'
@@ -29,6 +29,7 @@ const sessions = ref<ExerciseSessionPoint[]>([])
 const linking = ref(false)
 const customRest = ref(false)
 
+const isCardio = computed(() => found.value?.exercise.kind === 'cardio')
 const rest = computed(() => found.value?.exercise.rest_seconds ?? null)
 const restIsPreset = computed(() => rest.value === null || REST_PRESETS.includes(rest.value))
 
@@ -76,7 +77,8 @@ function updateSet(index: number, value: SetData) {
 function addSet() {
   if (!found.value) return
   const sets = found.value.exercise.sets
-  routine.setSets(props.id, [...sets, { ...(sets.at(-1) ?? { weight_kg: 0, reps: 10 }) }])
+  const fallback = isCardio.value ? DEFAULT_CARDIO_SET : { weight_kg: 0, reps: 10 }
+  routine.setSets(props.id, [...sets, { ...(sets.at(-1) ?? fallback) }])
 }
 
 function removeSet(index: number) {
@@ -97,7 +99,7 @@ function applyFirstToAll() {
 
 const setsDiffer = computed(() => {
   const sets = found.value?.exercise.sets ?? []
-  return sets.some((item) => item.weight_kg !== sets[0].weight_kg || item.reps !== sets[0].reps)
+  return sets.some((item) => !sameSet(item, sets[0]))
 })
 
 function link(items: CatalogItem[]) {
@@ -137,94 +139,113 @@ function restLabel(seconds: number) {
     <p v-if="!found" class="mt-10 text-center text-subtle">Exercício não encontrado.</p>
 
     <template v-else>
-      <figure
-        v-if="found.exercise.images.length"
-        class="photos relative mb-4 aspect-[4/3] max-w-full overflow-hidden rounded-2xl bg-white"
-      >
-        <img
-          v-for="(src, index) in found.exercise.images"
-          :key="src"
-          :src="src"
-          :alt="index === 0 ? `Posição inicial de ${found.exercise.name}` : `Posição final de ${found.exercise.name}`"
-          class="absolute inset-0 h-full w-full object-contain"
-          :class="index === 1 ? 'photo-end' : ''"
+        <figure
+          v-if="found.exercise.images.length"
+          class="photos relative mb-4 aspect-[4/3] max-w-full overflow-hidden rounded-2xl bg-white"
+        >
+          <img
+            v-for="(src, index) in found.exercise.images"
+            :key="src"
+            :src="src"
+            :alt="index === 0 ? `Posição inicial de ${found.exercise.name}` : `Posição final de ${found.exercise.name}`"
+            class="absolute inset-0 h-full w-full object-contain"
+            :class="index === 1 ? 'photo-end' : ''"
+          />
+        </figure>
+        <button
+          v-else
+          type="button"
+          class="mb-4 grid aspect-[3/1] w-full place-items-center rounded-2xl border border-dashed border-line text-sm text-muted"
+          @click="linking = true"
+        >
+          + Adicionar foto da biblioteca
+        </button>
+
+        <input
+          :value="found.exercise.name"
+          aria-label="Nome do exercício"
+          class="w-full bg-transparent font-display text-3xl leading-tight font-extrabold tracking-wide uppercase outline-none"
+          enterkeyhint="done"
+          @blur="saveText('name', $event)"
+          @keydown.enter="($event.target as HTMLInputElement).blur()"
         />
-      </figure>
-      <button
-        v-else
-        type="button"
-        class="mb-4 grid aspect-[3/1] w-full place-items-center rounded-2xl border border-dashed border-line text-sm text-muted"
-        @click="linking = true"
-      >
-        + Adicionar foto da biblioteca
-      </button>
 
-      <input
-        :value="found.exercise.name"
-        aria-label="Nome do exercício"
-        class="w-full bg-transparent font-display text-3xl leading-tight font-extrabold tracking-wide uppercase outline-none"
-        enterkeyhint="done"
-        @blur="saveText('name', $event)"
-        @keydown.enter="($event.target as HTMLInputElement).blur()"
-      />
+        <div class="mt-4 grid grid-cols-2 rounded-xl bg-surface p-1" role="tablist" aria-label="Seções do exercício">
+          <button
+            id="tab-editar"
+            type="button"
+            role="tab"
+            class="rounded-lg py-2 text-sm font-semibold"
+            :class="tab === 'editar' ? 'bg-raised text-fg' : 'text-muted'"
+            :aria-selected="tab === 'editar'"
+            aria-controls="panel-editar"
+            @click="tab = 'editar'"
+          >
+            Editar
+          </button>
+          <button
+            id="tab-evolucao"
+            type="button"
+            role="tab"
+            class="rounded-lg py-2 text-sm font-semibold"
+            :class="tab === 'evolucao' ? 'bg-raised text-fg' : 'text-muted'"
+            :aria-selected="tab === 'evolucao'"
+            aria-controls="panel-evolucao"
+            @click="tab = 'evolucao'"
+          >
+            Evolução
+          </button>
+        </div>
 
-      <div class="mt-4 grid grid-cols-2 rounded-xl bg-surface p-1" role="tablist" aria-label="Seções do exercício">
-        <button
-          id="tab-editar"
-          type="button"
-          role="tab"
-          class="rounded-lg py-2 text-sm font-semibold"
-          :class="tab === 'editar' ? 'bg-raised text-fg' : 'text-muted'"
-          :aria-selected="tab === 'editar'"
-          aria-controls="panel-editar"
-          @click="tab = 'editar'"
-        >
-          Editar
-        </button>
-        <button
-          id="tab-evolucao"
-          type="button"
-          role="tab"
-          class="rounded-lg py-2 text-sm font-semibold"
-          :class="tab === 'evolucao' ? 'bg-raised text-fg' : 'text-muted'"
-          :aria-selected="tab === 'evolucao'"
-          aria-controls="panel-evolucao"
-          @click="tab = 'evolucao'"
-        >
-          Evolução
-        </button>
-      </div>
-
-      <div v-show="tab === 'editar'" id="panel-editar" role="tabpanel" aria-labelledby="tab-editar" class="mt-5 flex flex-col gap-6">
-        <section>
-          <div class="mb-2 flex items-baseline justify-between">
-            <h2 class="text-sm font-medium text-muted">Séries</h2>
-            <button v-if="setsDiffer" type="button" class="text-sm text-accent-ink" @click="applyFirstToAll">
-              Igualar à 1ª série
-            </button>
-          </div>
-          <ol class="flex flex-col gap-2">
-            <li v-for="(item, index) in found.exercise.sets" :key="index" class="flex items-center gap-2">
-              <span class="w-5 shrink-0 text-center font-display text-lg font-bold text-subtle">{{ index + 1 }}</span>
-              <Stepper
-                class="flex-[1.15]"
-                :model-value="item.weight_kg"
-                :step="ui.weightStep"
-                unit="kg"
-                decimal
-                @update:model-value="updateSet(index, { ...item, weight_kg: $event })"
-              />
-              <Stepper
-                class="flex-1"
-                :model-value="item.reps"
-                :step="1"
-                unit="rep"
-                @update:model-value="updateSet(index, { ...item, reps: $event })"
-              />
+        <div v-show="tab === 'editar'" id="panel-editar" role="tabpanel" aria-labelledby="tab-editar" class="mt-5 flex flex-col gap-6">
+          <section>
+            <div class="mb-2 flex items-baseline justify-between">
+              <h2 class="text-sm font-medium text-muted">{{ isCardio ? 'Blocos' : 'Séries' }}</h2>
+              <button v-if="setsDiffer" type="button" class="text-sm text-accent-ink" @click="applyFirstToAll">
+                {{ isCardio ? 'Igualar ao 1º bloco' : 'Igualar à 1ª série' }}
+              </button>
+            </div>
+            <ol class="flex flex-col gap-2">
+              <li v-for="(item, index) in found.exercise.sets" :key="index" class="flex items-center gap-2">
+                <span class="w-5 shrink-0 text-center font-display text-lg font-bold text-subtle">{{ index + 1 }}</span>
+                <template v-if="isCardio">
+                  <Stepper
+                    class="flex-1"
+                    :model-value="item.minutes ?? 0"
+                    :step="1"
+                    unit="min"
+                    @update:model-value="updateSet(index, { ...item, minutes: $event })"
+                  />
+                  <Stepper
+                    class="flex-1"
+                    :model-value="item.distance_km ?? 0"
+                    :step="DISTANCE_STEP_KM"
+                    unit="km"
+                    decimal
+                    @update:model-value="updateSet(index, { ...item, distance_km: $event })"
+                  />
+                </template>
+              <template v-else>
+                <Stepper
+                  class="flex-[1.15]"
+                  :model-value="item.weight_kg"
+                  :step="ui.weightStep"
+                  unit="kg"
+                  decimal
+                  @update:model-value="updateSet(index, { ...item, weight_kg: $event })"
+                />
+                <Stepper
+                  class="flex-1"
+                  :model-value="item.reps"
+                  :step="1"
+                  unit="rep"
+                  @update:model-value="updateSet(index, { ...item, reps: $event })"
+                />
+              </template>
               <button
                 type="button"
                 class="grid h-11 w-8 shrink-0 place-items-center rounded-lg text-faint active:text-danger"
-                :aria-label="`Remover série ${index + 1}`"
+                :aria-label="isCardio ? `Remover bloco ${index + 1}` : `Remover série ${index + 1}`"
                 @click="removeSet(index)"
               >
                 ✕
@@ -237,11 +258,11 @@ function restLabel(seconds: number) {
             class="mt-2 w-full rounded-xl border border-dashed border-line py-2.5 text-sm font-semibold text-accent-ink"
             @click="addSet"
           >
-            + Série
+            {{ isCardio ? '+ Bloco' : '+ Série' }}
           </button>
         </section>
 
-        <section>
+        <section v-if="!isCardio">
           <h2 class="mb-2 text-sm font-medium text-muted">Descanso entre séries</h2>
           <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Descanso entre séries">
             <button
@@ -329,19 +350,23 @@ function restLabel(seconds: number) {
 
       <div v-show="tab === 'evolucao'" id="panel-evolucao" role="tabpanel" aria-labelledby="tab-evolucao" class="mt-5 flex flex-col gap-6">
         <section>
-          <h2 class="mb-2 text-sm font-medium text-muted">Carga máxima</h2>
+          <h2 class="mb-2 text-sm font-medium text-muted">{{ isCardio ? 'Tempo total' : 'Carga máxima' }}</h2>
           <div class="rounded-2xl bg-surface p-3">
             <p v-if="historyError" class="py-8 text-center text-sm text-subtle">Evolução indisponível sem conexão.</p>
             <p v-else-if="!history" class="py-8 text-center text-sm text-subtle">Carregando…</p>
             <p v-else-if="history.length < 2" class="py-8 text-center text-sm text-subtle">
-              O gráfico aparece quando você alterar a carga em dias diferentes.
+              {{
+                isCardio
+                  ? 'O gráfico aparece quando você alterar o tempo ou a distância em dias diferentes.'
+                  : 'O gráfico aparece quando você alterar a carga em dias diferentes.'
+              }}
             </p>
-            <HistoryChart v-else-if="tab === 'evolucao'" :points="history" />
+            <HistoryChart v-else-if="tab === 'evolucao'" :points="history" :kind="found.exercise.kind" />
           </div>
           <ul v-if="history?.length" class="mt-3 divide-y divide-line text-sm">
             <li v-for="point in [...history].reverse()" :key="point.date" class="flex justify-between gap-4 py-2">
               <span class="text-muted">{{ formatDate(point.date) }}</span>
-              <span class="text-right tabular-nums text-fg">{{ formatSets(point.sets) }}</span>
+              <span class="text-right tabular-nums text-fg">{{ formatSets(point.sets, found.exercise.kind) }}</span>
             </li>
           </ul>
         </section>
@@ -353,7 +378,7 @@ function restLabel(seconds: number) {
             <li v-for="point in sessions" :key="point.session_id">
               <RouterLink :to="`/sessao/${point.session_id}`" class="flex justify-between gap-4 py-2">
                 <span class="text-muted first-letter:uppercase">{{ formatLongDate(new Date(point.started_at)) }}</span>
-                <span class="text-right tabular-nums text-fg">{{ formatSets(point.sets) }}</span>
+                <span class="text-right tabular-nums text-fg">{{ formatSets(point.sets, found.exercise.kind) }}</span>
               </RouterLink>
             </li>
           </ul>
