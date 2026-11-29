@@ -3,6 +3,7 @@ import { watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppToast from './components/AppToast.vue'
 import BottomNav from './components/BottomNav.vue'
+import SideNav from './components/SideNav.vue'
 import { useAuthStore } from './stores/auth'
 import { useHistoryStore } from './stores/history'
 import { useRoutineStore } from './stores/routine'
@@ -44,8 +45,12 @@ watch(
 </script>
 
 <template>
-  <RouterView v-if="!auth.user || routine.loaded" />
-  <div v-else class="grid min-h-dvh place-items-center text-subtle">Carregando…</div>
+  <!-- On desktop (lg) the side menu replaces the bottom tab bar on every signed-in screen. -->
+  <SideNav v-if="auth.user && !route.meta.public" />
+  <div :class="{ 'lg:pl-60': auth.user && !route.meta.public }">
+    <RouterView v-if="!auth.user || routine.loaded" />
+    <div v-else class="grid min-h-dvh place-items-center text-subtle">Carregando…</div>
+  </div>
   <BottomNav v-if="auth.user && route.meta.tab" />
-  <AppToast :above-nav="Boolean(auth.user && route.meta.tab)" />
+  <AppToast :above-nav="Boolean(auth.user && route.meta.tab)" :beside-nav="Boolean(auth.user && !route.meta.public)" />
 </template>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useUiStore } from '@/stores/ui'
 
-/** Lift the toast above the bottom tab bar when it is shown. */
-defineProps<{ aboveNav?: boolean }>()
+/** Lift the toast above the bottom tab bar (phone) and clear the side menu (desktop) when they are shown. */
+defineProps<{ aboveNav?: boolean; besideNav?: boolean }>()
 
 const ui = useUiStore()
 </script>
@@ -17,7 +17,10 @@ const ui = useUiStore()
     <div
       v-if="ui.toast"
       :key="ui.toast.id"
-      :class="aboveNav ? 'bottom-[calc(env(safe-area-inset-bottom)+5rem)]' : 'bottom-[calc(env(safe-area-inset-bottom)+1rem)]'"
+      :class="[
+        aboveNav ? 'bottom-[calc(env(safe-area-inset-bottom)+5rem)] lg:bottom-6' : 'bottom-[calc(env(safe-area-inset-bottom)+1rem)]',
+        { 'lg:left-64': besideNav },
+      ]"
       class="fixed inset-x-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-xl bg-fg px-4 py-3 text-sm text-bg shadow-lg"
       role="status"
     >

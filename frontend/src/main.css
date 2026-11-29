@@ -94,7 +94,19 @@ button {
   padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
 }
 
-/* Room for the bottom tab bar on tab screens. */
+/* Room for the bottom tab bar on tab screens; on desktop the side menu takes its place. */
 .pb-nav {
   padding-bottom: calc(env(safe-area-inset-bottom) + 6rem);
+}
+
+@media (width >= 64rem) {
+  .pb-nav {
+    padding-bottom: 3rem;
+  }
+}
+
+/* Keyboard focus is invisible by default on the dark surfaces. */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
 }
