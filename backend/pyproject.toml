@@ -1,5 +1,5 @@
 [project]
-name = "ficha-academia"
+name = "pino"
 version = "0.1.0"
 description = "Low-friction gym routine tracker (API + static PWA)."
 requires-python = ">=3.12"
