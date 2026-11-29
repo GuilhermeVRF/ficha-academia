@@ -101,6 +101,8 @@ class Exercise(Base):
     position: Mapped[int] = mapped_column(Integer, default=0)
     notes: Mapped[str] = mapped_column(Text, default="")
     rest_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # "strength" sets are load × reps; "cardio" sets are minutes and distance.
+    kind: Mapped[str] = mapped_column(String(10), default="strength")
     catalog_id: Mapped[str | None] = mapped_column(
         ForeignKey("catalog_exercise.id", ondelete="SET NULL"),
         index=True,
@@ -134,6 +136,8 @@ class ExerciseSet(Base):
     position: Mapped[int] = mapped_column(Integer)
     weight_kg: Mapped[float] = mapped_column(Float, default=0)
     reps: Mapped[int] = mapped_column(Integer, default=0)
+    minutes: Mapped[float] = mapped_column(Float, default=0)
+    distance_km: Mapped[float] = mapped_column(Float, default=0)
 
 
 class ExerciseSnapshot(Base):
@@ -189,4 +193,6 @@ class SessionSet(Base):
     set_index: Mapped[int] = mapped_column(Integer)
     weight_kg: Mapped[float] = mapped_column(Float)
     reps: Mapped[int] = mapped_column(Integer)
+    minutes: Mapped[float] = mapped_column(Float, default=0)
+    distance_km: Mapped[float] = mapped_column(Float, default=0)
     done: Mapped[bool] = mapped_column(Boolean)

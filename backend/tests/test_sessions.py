@@ -79,7 +79,7 @@ def test_should_list_done_sets_of_exercise_by_session(client: TestClient) -> Non
     points = client.get("/api/exercises/e1/sessions").json()
 
     assert [point["session_id"] for point in points] == ["new", "old"]
-    assert points[0]["sets"] == [{"weight_kg": 40.0, "reps": 10}]
+    assert points[0]["sets"] == [{"weight_kg": 40.0, "reps": 10, "minutes": 0, "distance_km": 0}]
 
 
 @pytest.mark.usefixtures("workout")

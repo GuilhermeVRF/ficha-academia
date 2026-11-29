@@ -18,8 +18,9 @@ from app.models import (
 )
 from app.routers.catalog import visible_catalog_id
 from app.routers.sessions import to_naive_utc
-from app.schemas import Backup, CatalogCreate, SessionBackup, WorkoutBackup
+from app.schemas import Backup, CatalogCreate, SessionBackup, SnapshotBackup, WorkoutBackup
 from app.services.catalog import search_key
+from app.services.snapshot import CARDIO_FIELDS, STRENGTH_FIELDS
 
 router = APIRouter(tags=["backup"])
 
@@ -128,19 +129,23 @@ def _workout_from_backup(session: Session, data: WorkoutBackup, user: User) -> W
                 position=exercise.position,
                 notes=exercise.notes,
                 rest_seconds=exercise.rest_seconds,
+                kind=exercise.kind,
                 catalog_id=visible_catalog_id(session, user, exercise.catalog_id),
-                sets=[
-                    ExerciseSet(position=index, weight_kg=item.weight_kg, reps=item.reps)
-                    for index, item in enumerate(exercise.sets)
-                ],
+                sets=[ExerciseSet(position=index, **item.model_dump()) for index, item in enumerate(exercise.sets)],
                 snapshots=[
-                    ExerciseSnapshot(date=snapshot.date, sets=[item.model_dump() for item in snapshot.sets])
+                    ExerciseSnapshot(date=snapshot.date, sets=_snapshot_sets(snapshot, exercise.kind))
                     for snapshot in exercise.snapshots
                 ],
             )
             for exercise in data.exercises
         ],
     )
+
+
+def _snapshot_sets(snapshot: SnapshotBackup, kind: str) -> list[dict]:
+    """Snapshot sets in the same shape ``record_snapshot`` stores for this kind."""
+    fields = CARDIO_FIELDS if kind == "cardio" else STRENGTH_FIELDS
+    return [item.model_dump(include=set(fields)) for item in snapshot.sets]
 
 
 def _session_from_backup(

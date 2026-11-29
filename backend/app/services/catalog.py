@@ -6,7 +6,8 @@ from pathlib import Path
 
 CATALOG_FILE = Path(__file__).resolve().parent.parent / "data" / "exercises.json"
 
-MUSCLE_GROUPS = ("peito", "costas", "ombros", "biceps", "triceps", "antebraco", "pernas", "gluteos", "panturrilha", "abdomen")
+MUSCLE_GROUPS = ("peito", "costas", "ombros", "biceps", "triceps", "antebraco", "pernas", "gluteos", "panturrilha", "abdomen", "cardio")
+CARDIO_GROUP = "cardio"
 
 
 def load_library() -> list[dict]:

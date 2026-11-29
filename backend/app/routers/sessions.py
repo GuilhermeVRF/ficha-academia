@@ -129,7 +129,7 @@ def exercise_sessions(
     started: dict[str, datetime] = {}
     for workout_session_id, started_at, item in rows:
         started[workout_session_id] = started_at
-        grouped[workout_session_id].append(SetData(weight_kg=item.weight_kg, reps=item.reps))
+        grouped[workout_session_id].append(SetData.model_validate(item))
     return [
         ExerciseSessionPoint(session_id=key, started_at=started[key], sets=sets) for key, sets in grouped.items()
     ]

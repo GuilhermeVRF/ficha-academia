@@ -23,6 +23,7 @@ from app.schemas import (
     WorkoutOut,
     WorkoutUpdate,
 )
+from app.services.catalog import CARDIO_GROUP
 from app.services.snapshot import record_snapshot
 
 router = APIRouter(tags=["workouts"])
@@ -127,13 +128,15 @@ def create_exercise(
         _ensure_owner(existing.workout, user)
         return existing
     workout = _get_workout(session, user, workout_id)
+    catalog_id = visible_catalog_id(session, user, payload.catalog_id)
     exercise = Exercise(
         id=payload.id,
         workout_id=workout.id,
         name=payload.name,
         notes=payload.notes,
         rest_seconds=payload.rest_seconds,
-        catalog_id=visible_catalog_id(session, user, payload.catalog_id),
+        catalog_id=catalog_id,
+        kind=payload.kind or _kind_of(session, catalog_id),
         position=len(workout.exercises),
         sets=_build_sets(payload.sets),
     )
@@ -150,7 +153,10 @@ def update_exercise(
     user: CurrentUser,
     session: SessionDep,
 ) -> Exercise:
-    """Update name, notes, rest time, library link or move the exercise to another workout."""
+    """Update name, notes, rest time, kind, library link or move the exercise to another workout.
+
+    Linking to a library entry also switches the kind to that entry's, unless the payload sets it.
+    """
     exercise = _get_exercise(session, user, exercise_id)
     changes = payload.model_dump(exclude_unset=True)
     if "workout_id" in changes:
@@ -161,6 +167,10 @@ def update_exercise(
         catalog_id = visible_catalog_id(session, user, changes.pop("catalog_id"))
         # Assign the object, not just the key, so the response shows the new photos.
         exercise.catalog = session.get(CatalogExercise, catalog_id) if catalog_id else None
+        if catalog_id and "kind" not in changes:
+            exercise.kind = _kind_of(session, catalog_id)
+    if changes.get("kind") is None:
+        changes.pop("kind", None)
     for field_name, value in changes.items():
         setattr(exercise, field_name, value)
     return exercise
@@ -243,17 +253,31 @@ def _ensure_owner(workout: Workout, user: User) -> None:
 def _build_sets(sets: list[SetData]) -> list[ExerciseSet]:
     """Convert payload sets into ORM rows with positions."""
     return [
-        ExerciseSet(position=position, weight_kg=item.weight_kg, reps=item.reps)
+        ExerciseSet(
+            position=position,
+            weight_kg=item.weight_kg,
+            reps=item.reps,
+            minutes=item.minutes,
+            distance_km=item.distance_km,
+        )
         for position, item in enumerate(sets)
     ]
 
 
+def _kind_of(session: Session, catalog_id: str | None) -> str:
+    """Kind implied by a library entry: cardio for the cardio group, strength otherwise."""
+    entry = session.get(CatalogExercise, catalog_id) if catalog_id else None
+    return "cardio" if entry is not None and entry.muscle_group == CARDIO_GROUP else "strength"
+
+
 def _to_history_point(day: date, raw_sets: list[dict]) -> HistoryPoint:
-    """Summarize one snapshot as max weight and total volume."""
+    """Summarize one snapshot as max weight and total volume, plus total time and distance for cardio."""
     sets = [SetData.model_validate(item) for item in raw_sets]
     return HistoryPoint(
         date=day,
         sets=sets,
         max_weight_kg=max((item.weight_kg for item in sets), default=0),
         volume_kg=sum(item.weight_kg * item.reps for item in sets),
+        minutes=sum(item.minutes for item in sets),
+        distance_km=sum(item.distance_km for item in sets),
     )

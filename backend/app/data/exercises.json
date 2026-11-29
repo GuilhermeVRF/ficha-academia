@@ -732,6 +732,30 @@
   "search_text": "bent press bent press"
  },
  {
+  "id": "Bicycling",
+  "name_pt": "Ciclismo",
+  "name_en": "Bicycling",
+  "muscle_group": "cardio",
+  "equipment": "Outros",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bicycling/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bicycling/1.jpg"
+  ],
+  "search_text": "ciclismo bicycling"
+ },
+ {
+  "id": "Bicycling_Stationary",
+  "name_pt": "Bicicleta ergométrica",
+  "name_en": "Bicycling, Stationary",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bicycling_Stationary/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bicycling_Stationary/1.jpg"
+  ],
+  "search_text": "bicicleta ergometrica bicycling, stationary"
+ },
+ {
   "id": "Board_Press",
   "name_pt": "Supino com tábua",
   "name_en": "Board Press",
@@ -2256,6 +2280,18 @@
   "search_text": "remada no cabo elevada elevated cable rows"
  },
  {
+  "id": "Elliptical_Trainer",
+  "name_pt": "Elíptico",
+  "name_en": "Elliptical Trainer",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Elliptical_Trainer/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Elliptical_Trainer/1.jpg"
+  ],
+  "search_text": "eliptico elliptical trainer"
+ },
+ {
   "id": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
   "name_pt": "Supino no chão unilateral com kettlebell (amplitude estendida)",
   "name_en": "Extended Range One-Arm Kettlebell Floor Press",
@@ -3082,6 +3118,18 @@
    "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Jefferson_Squats/1.jpg"
   ],
   "search_text": "agachamento jefferson jefferson squats"
+ },
+ {
+  "id": "Jogging_Treadmill",
+  "name_pt": "Trote na esteira",
+  "name_en": "Jogging, Treadmill",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Jogging_Treadmill/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Jogging_Treadmill/1.jpg"
+  ],
+  "search_text": "trote na esteira jogging, treadmill"
  },
  {
   "id": "Kettlebell_Arnold_Press",
@@ -4608,6 +4656,18 @@
   "search_text": "flexora manual de brucos prone manual hamstring"
  },
  {
+  "id": "Prowler_Sprint",
+  "name_pt": "Tiro com trenó (prowler)",
+  "name_en": "Prowler Sprint",
+  "muscle_group": "cardio",
+  "equipment": "Outros",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Prowler_Sprint/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Prowler_Sprint/1.jpg"
+  ],
+  "search_text": "tiro com treno (prowler) prowler sprint"
+ },
+ {
   "id": "Pull_Through",
   "name_pt": "Pull through no cabo",
   "name_en": "Pull Through",
@@ -4726,6 +4786,18 @@
    "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Rack_Pulls/1.jpg"
   ],
   "search_text": "rack pull rack pulls"
+ },
+ {
+  "id": "Recumbent_Bike",
+  "name_pt": "Bicicleta horizontal",
+  "name_en": "Recumbent Bike",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Recumbent_Bike/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Recumbent_Bike/1.jpg"
+  ],
+  "search_text": "bicicleta horizontal recumbent bike"
  },
  {
   "id": "Reverse_Band_Bench_Press",
@@ -5004,6 +5076,18 @@
   "search_text": "abdominal na corda rope crunch"
  },
  {
+  "id": "Rope_Jumping",
+  "name_pt": "Pular corda",
+  "name_en": "Rope Jumping",
+  "muscle_group": "cardio",
+  "equipment": "Outros",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Rope_Jumping/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Rope_Jumping/1.jpg"
+  ],
+  "search_text": "pular corda rope jumping"
+ },
+ {
   "id": "Rope_Straight-Arm_Pulldown",
   "name_pt": "Pulldown com corda (braços estendidos)",
   "name_en": "Rope Straight-Arm Pulldown",
@@ -5014,6 +5098,30 @@
    "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Rope_Straight-Arm_Pulldown/1.jpg"
   ],
   "search_text": "pulldown com corda (bracos estendidos) rope straight-arm pulldown"
+ },
+ {
+  "id": "Rowing_Stationary",
+  "name_pt": "Remo ergômetro",
+  "name_en": "Rowing, Stationary",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Rowing_Stationary/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Rowing_Stationary/1.jpg"
+  ],
+  "search_text": "remo ergometro rowing, stationary"
+ },
+ {
+  "id": "Running_Treadmill",
+  "name_pt": "Corrida na esteira",
+  "name_en": "Running, Treadmill",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Running_Treadmill/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Running_Treadmill/1.jpg"
+  ],
+  "search_text": "corrida na esteira running, treadmill"
  },
  {
   "id": "Russian_Twist",
@@ -5556,6 +5664,18 @@
   "search_text": "abdominal completo (sit-up) sit-up"
  },
  {
+  "id": "Skating",
+  "name_pt": "Patinação",
+  "name_en": "Skating",
+  "muscle_group": "cardio",
+  "equipment": "Outros",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Skating/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Skating/1.jpg"
+  ],
+  "search_text": "patinacao skating"
+ },
+ {
   "id": "Sled_Overhead_Backward_Walk",
   "name_pt": "Caminhada para trás com trenó (overhead)",
   "name_en": "Sled Overhead Backward Walk",
@@ -5962,6 +6082,18 @@
    "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Squat_with_Plate_Movers/1.jpg"
   ],
   "search_text": "agachamento com movimentacao de anilhas squat with plate movers"
+ },
+ {
+  "id": "Stairmaster",
+  "name_pt": "Escada ergométrica (stairmaster)",
+  "name_en": "Stairmaster",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Stairmaster/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Stairmaster/1.jpg"
+  ],
+  "search_text": "escada ergometrica (stairmaster) stairmaster"
  },
  {
   "id": "Standing_Alternating_Dumbbell_Press",
@@ -6384,6 +6516,18 @@
   "search_text": "subida no banco com elevacao de joelho step-up with knee raise"
  },
  {
+  "id": "Step_Mill",
+  "name_pt": "Simulador de escada (step mill)",
+  "name_en": "Step Mill",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Step_Mill/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Step_Mill/1.jpg"
+  ],
+  "search_text": "simulador de escada (step mill) step mill"
+ },
+ {
   "id": "Stiff-Legged_Barbell_Deadlift",
   "name_pt": "Stiff com barra",
   "name_en": "Stiff-Legged Barbell Deadlift",
@@ -6624,6 +6768,18 @@
   "search_text": "cadeira adutora thigh adductor"
  },
  {
+  "id": "Trail_Running_Walking",
+  "name_pt": "Corrida ou caminhada em trilha",
+  "name_en": "Trail Running/Walking",
+  "muscle_group": "cardio",
+  "equipment": "Outros",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Trail_Running_Walking/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Trail_Running_Walking/1.jpg"
+  ],
+  "search_text": "corrida ou caminhada em trilha trail running/walking"
+ },
+ {
   "id": "Trap_Bar_Deadlift",
   "name_pt": "Levantamento terra com barra hexagonal",
   "name_en": "Trap Bar Deadlift",
@@ -6826,6 +6982,18 @@
    "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/V-Bar_Pullup/1.jpg"
   ],
   "search_text": "barra fixa com triangulo v-bar pullup"
+ },
+ {
+  "id": "Walking_Treadmill",
+  "name_pt": "Caminhada na esteira",
+  "name_en": "Walking, Treadmill",
+  "muscle_group": "cardio",
+  "equipment": "Máquina",
+  "images": [
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Walking_Treadmill/0.jpg",
+   "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Walking_Treadmill/1.jpg"
+  ],
+  "search_text": "caminhada na esteira walking, treadmill"
  },
  {
   "id": "Weighted_Bench_Dip",

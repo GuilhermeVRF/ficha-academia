@@ -25,7 +25,7 @@ def test_should_return_full_tree(client: TestClient, exercise_id: str) -> None:
     tree = client.get("/api/workouts").json()
 
     assert tree[0]["name"] == "A"
-    assert tree[0]["exercises"][0]["sets"] == [{"weight_kg": 40.0, "reps": 10}] * 3
+    assert tree[0]["exercises"][0]["sets"] == [{"weight_kg": 40.0, "reps": 10, "minutes": 0, "distance_km": 0}] * 3
 
 
 def test_should_ignore_replayed_create_with_same_id(client: TestClient, exercise_id: str) -> None:
