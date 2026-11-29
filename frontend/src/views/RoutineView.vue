@@ -71,7 +71,7 @@ function remove() {
 </script>
 
 <template>
-  <div class="pt-safe mx-auto flex min-h-dvh max-w-lg flex-col">
+  <div class="pt-safe mx-auto flex min-h-dvh max-w-lg flex-col lg:max-w-5xl lg:px-5">
     <header class="sticky top-0 z-10 flex items-center gap-2 bg-bg/95 px-2 py-2 backdrop-blur">
       <RouterLink to="/fichas" class="px-2 text-2xl text-muted" aria-label="Voltar para as fichas">‹</RouterLink>
       <template v-if="workout">
@@ -121,7 +121,7 @@ function remove() {
         item-key="id"
         handle=".drag-handle"
         :animation="150"
-        class="flex flex-col gap-3"
+        class="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start"
         @end="onReorder"
       >
         <template #item="{ element }">
