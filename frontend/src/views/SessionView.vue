@@ -91,7 +91,7 @@ function discard() {
       <p class="px-1 text-center text-xs text-subtle">Toque no número da série para marcar como feita. Ajustar carga aqui também atualiza a ficha.</p>
     </main>
 
-    <div class="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-bg via-bg/95 to-transparent px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+    <div class="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-bg via-bg/95 to-transparent px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+1rem)] lg:left-60">
       <div class="mx-auto flex max-w-lg flex-col gap-2">
         <div v-if="restLeft > 0" class="flex items-center gap-3 rounded-xl bg-raised px-4 py-2" role="timer" aria-live="off">
           <span class="text-xs font-semibold tracking-widest text-subtle uppercase">Descanso</span>

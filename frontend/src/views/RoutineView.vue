@@ -148,7 +148,7 @@ function remove() {
 
     <ExercisePicker v-if="picking" @pick="addFromLibrary" @pick-name="addByName" @close="picking = false" />
 
-    <div v-if="workout" class="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-bg via-bg/95 to-transparent px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+    <div v-if="workout" class="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-bg via-bg/95 to-transparent px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+1rem)] lg:left-60">
       <div class="mx-auto max-w-lg">
         <RouterLink
           v-if="otherActive"
