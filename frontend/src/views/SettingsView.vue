@@ -67,7 +67,7 @@ function restLabel(seconds: number) {
 </script>
 
 <template>
-  <div class="pt-safe pb-nav mx-auto flex max-w-lg flex-col gap-6 px-4">
+  <div class="pt-safe pb-nav mx-auto flex max-w-lg flex-col gap-6 px-4 lg:max-w-2xl lg:px-8 lg:pt-4">
     <h1 class="pt-4 font-display text-3xl font-extrabold tracking-wide uppercase">Ajustes</h1>
 
     <section aria-labelledby="settings-workout">
