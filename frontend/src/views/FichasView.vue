@@ -41,8 +41,8 @@ function onReorder() {
 </script>
 
 <template>
-  <div class="pt-safe pb-nav mx-auto flex max-w-lg flex-col gap-4 px-4">
-    <header class="flex items-center gap-2 pt-4">
+  <div class="pt-safe pb-nav mx-auto flex max-w-lg flex-col gap-4 px-4 lg:max-w-5xl lg:px-8">
+    <header class="flex items-center gap-2 pt-4 lg:pt-8">
       <h1 class="flex-1 font-display text-3xl font-extrabold tracking-wide uppercase">Fichas</h1>
       <span v-if="routine.pending" class="text-xs text-warn" title="Alterações aguardando conexão">
         ● {{ routine.pending }} pendente{{ routine.pending > 1 ? 's' : '' }}
@@ -62,11 +62,11 @@ function onReorder() {
       item-key="id"
       handle=".drag-handle"
       :animation="150"
-      class="flex flex-col gap-2"
+      class="flex flex-col gap-2 lg:grid lg:grid-cols-2 lg:gap-3"
       @end="onReorder"
     >
       <template #item="{ element }">
-        <div class="flex items-center gap-3 rounded-2xl bg-surface py-2 pr-3 pl-2">
+        <div class="flex items-center gap-3 rounded-2xl bg-surface py-2 pr-3 pl-2 lg:py-3 lg:hover:bg-raised">
           <span class="drag-handle cursor-grab touch-none px-1 text-faint select-none" aria-label="Arrastar para reordenar">⋮⋮</span>
           <span
             class="h-9 w-9 shrink-0 rounded-full ring-4 ring-bg"
@@ -87,7 +87,7 @@ function onReorder() {
       </template>
     </draggable>
 
-    <form v-if="creating" class="flex gap-2" @submit.prevent="create">
+    <form v-if="creating" class="flex gap-2 lg:max-w-md" @submit.prevent="create">
       <input
         id="new-workout-name"
         ref="newNameInput"
@@ -101,7 +101,7 @@ function onReorder() {
     <button
       v-else-if="routine.workouts.length"
       type="button"
-      class="rounded-2xl border border-dashed border-line py-3 text-sm text-muted"
+      class="rounded-2xl border border-dashed border-line py-3 text-sm text-muted lg:max-w-md lg:hover:text-fg"
       @click="startCreation"
     >
       + Nova ficha
