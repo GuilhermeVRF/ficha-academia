@@ -11,6 +11,14 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Pino" />
     <title>Pino</title>
+    <script>
+      // Apply the saved theme before the first paint (kept in sync by src/lib/theme.ts).
+      try {
+        var theme = localStorage.getItem('theme')
+        var light = theme === 'light' || (theme !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches)
+        document.documentElement.dataset.theme = light ? 'light' : 'dark'
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

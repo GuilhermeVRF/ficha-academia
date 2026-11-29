@@ -7,7 +7,6 @@ import Stepper from '@/components/Stepper.vue'
 import { request } from '@/lib/api'
 import { formatLongDate } from '@/lib/dates'
 import { DEFAULT_CARDIO_SET, DISTANCE_STEP_KM, formatSets, sameSet } from '@/lib/format'
-import { DEFAULT_REST_SECONDS } from '@/stores/session'
 import { useRoutineStore } from '@/stores/routine'
 import { useUiStore } from '@/stores/ui'
 import type { CatalogItem, ExerciseSessionPoint, HistoryPoint, SetData } from '@/types'
@@ -301,7 +300,7 @@ function restLabel(seconds: number) {
             segundos
           </label>
           <p v-if="rest === null && !customRest" class="mt-2 text-xs text-subtle">
-            Sem descanso definido: o treino usa {{ DEFAULT_REST_SECONDS }} s.
+            Sem descanso definido: o treino usa o padrão dos Ajustes ({{ restLabel(ui.defaultRest) }}).
           </p>
         </section>
 

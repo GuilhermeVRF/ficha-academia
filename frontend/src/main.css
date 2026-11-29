@@ -4,7 +4,8 @@
 
 /*
  * Pino visual identity. Colors are semantic tokens so components never name a hue;
- * dark is the default and a light palette follows the OS setting.
+ * dark is the default and the light palette applies when <html data-theme="light">
+ * (set from the Ajustes choice, or from the OS setting when it is "Sistema").
  * Plate colors follow competition bumper plates and tag each workout.
  */
 :root {
@@ -25,24 +26,22 @@
   --c-warn: #f0a03c;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --c-bg: #f1f2f4;
-    --c-surface: #ffffff;
-    --c-raised: #e7e9ed;
-    --c-line: #d5d9e0;
-    --c-fg: #15171b;
-    --c-muted: #4f5664;
-    --c-subtle: #687080;
-    --c-faint: #9aa1ad;
-    --c-accent: #e8c547;
-    --c-accent-ink: #7a5e00;
-    --c-accent-inverse: #e8c547;
-    --c-on-accent: #17181b;
-    --c-danger: #c2332c;
-    --c-warn: #b4610a;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-bg: #f1f2f4;
+  --c-surface: #ffffff;
+  --c-raised: #e7e9ed;
+  --c-line: #d5d9e0;
+  --c-fg: #15171b;
+  --c-muted: #4f5664;
+  --c-subtle: #687080;
+  --c-faint: #9aa1ad;
+  --c-accent: #e8c547;
+  --c-accent-ink: #7a5e00;
+  --c-accent-inverse: #e8c547;
+  --c-on-accent: #17181b;
+  --c-danger: #c2332c;
+  --c-warn: #b4610a;
 }
 
 @theme inline {

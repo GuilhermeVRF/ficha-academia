@@ -9,12 +9,14 @@ import { useAuthStore } from '@/stores/auth'
 import { useHistoryStore } from '@/stores/history'
 import { useRoutineStore } from '@/stores/routine'
 import { useSessionStore } from '@/stores/session'
+import { useUiStore } from '@/stores/ui'
 import type { Workout } from '@/types'
 
 const auth = useAuthStore()
 const history = useHistoryStore()
 const routine = useRoutineStore()
 const session = useSessionStore()
+const ui = useUiStore()
 const router = useRouter()
 
 const now = ref(new Date())
@@ -48,7 +50,14 @@ const thisWeek = computed(() => {
   const start = startOfWeek(now.value)
   return history.sessions.filter((item) => new Date(item.started_at) >= start).length
 })
-const streak = computed(() => weekStreak(history.sessions.map((item) => new Date(item.started_at)), now.value))
+const weekProgress = computed(() => Math.min(1, thisWeek.value / ui.weeklyGoal))
+const streak = computed(() =>
+  weekStreak(
+    history.sessions.map((item) => new Date(item.started_at)),
+    now.value,
+    ui.weeklyGoal,
+  ),
+)
 
 const shownYear = ref(now.value.getFullYear())
 const shownMonth = ref(now.value.getMonth())
@@ -130,10 +139,22 @@ function duration(item: { started_at: string; finished_at: string }) {
     <section class="grid grid-cols-2 gap-3">
       <div class="rounded-2xl bg-surface p-4">
         <p class="text-xs text-subtle">Treinos nesta semana</p>
-        <p class="font-display text-4xl font-extrabold tabular-nums">{{ thisWeek }}</p>
+        <p class="font-display text-4xl font-extrabold tabular-nums">
+          {{ thisWeek }}<span class="ml-1 text-2xl text-subtle">/ {{ ui.weeklyGoal }}</span>
+        </p>
+        <div
+          class="mt-2 h-1.5 overflow-hidden rounded-full bg-raised"
+          role="progressbar"
+          :aria-valuenow="thisWeek"
+          aria-valuemin="0"
+          :aria-valuemax="ui.weeklyGoal"
+          :aria-label="`${thisWeek} de ${ui.weeklyGoal} treinos da meta semanal`"
+        >
+          <div class="h-full rounded-full bg-accent transition-[width]" :style="{ width: `${weekProgress * 100}%` }" />
+        </div>
       </div>
       <div class="rounded-2xl bg-surface p-4">
-        <p class="text-xs text-subtle">Semanas seguidas</p>
+        <p class="text-xs text-subtle">Semanas na meta</p>
         <p class="font-display text-4xl font-extrabold tabular-nums">{{ streak }}</p>
       </div>
     </section>

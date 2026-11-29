@@ -4,10 +4,9 @@ import { ref, watch } from 'vue'
 import { enqueue } from '@/lib/outbox'
 import type { SessionDetail, SessionSet, Workout } from '@/types'
 import { useHistoryStore } from './history'
+import { useUiStore } from './ui'
 
 export const ACTIVE_SESSION_KEY = 'activeSession'
-/** Rest used when the exercise has no rest time set. */
-export const DEFAULT_REST_SECONDS = 90
 
 interface ActiveSession {
   id: string
@@ -64,7 +63,7 @@ export const useSessionStore = defineStore('session', () => {
       return
     }
     active.value.done.push(item)
-    const rest = restSeconds ?? DEFAULT_REST_SECONDS
+    const rest = restSeconds ?? useUiStore().defaultRest
     active.value.rest_ends_at = rest > 0 ? Date.now() + rest * 1000 : null
   }
 
