@@ -3,8 +3,9 @@ import { get, set } from 'idb-keyval'
 import { ref, watch } from 'vue'
 import { ApiError, NetworkError, request } from '@/lib/api'
 import { enqueue, flush, initOutbox } from '@/lib/outbox'
+import { DEFAULT_CARDIO_SET } from '@/lib/format'
 import { unusedPlateColor } from '@/lib/plates'
-import type { CatalogItem, Exercise, PlateColor, SetData, Workout } from '@/types'
+import type { CatalogItem, Exercise, ExerciseKind, PlateColor, SetData, Workout } from '@/types'
 
 export const TREE_KEY = 'tree'
 const DEFAULT_SETS: SetData[] = [
@@ -106,7 +107,8 @@ export const useRoutineStore = defineStore('routine', () => {
 
   /**
    * Add an exercise from the library (or by name only), reusing the sets and
-   * rest of an existing exercise with the same library entry or name.
+   * rest of an existing exercise with the same library entry or name. Library
+   * entries in the cardio group make a cardio exercise (minutes and distance).
    */
   function addExercise(workoutId: string, name: string, catalog?: CatalogItem) {
     const workout = workouts.value.find((item) => item.id === workoutId)
@@ -114,13 +116,16 @@ export const useRoutineStore = defineStore('routine', () => {
     const template = workouts.value
       .flatMap((item) => item.exercises)
       .find((item) => (catalog && item.catalog_id === catalog.id) || item.name.toLowerCase() === name.toLowerCase())
+    const kind = catalog ? kindOf(catalog) : (template?.kind ?? 'strength')
+    const defaultSets = kind === 'cardio' ? [DEFAULT_CARDIO_SET] : DEFAULT_SETS
     const exercise: Exercise = {
       id: crypto.randomUUID(),
       name,
       position: workout.exercises.length,
       notes: '',
       rest_seconds: template?.rest_seconds ?? null,
-      sets: clone(template?.sets ?? DEFAULT_SETS),
+      kind,
+      sets: clone(template?.kind === kind ? template.sets : defaultSets),
       catalog_id: catalog?.id ?? null,
       images: catalog?.images ?? [],
     }
@@ -130,17 +135,22 @@ export const useRoutineStore = defineStore('routine', () => {
       name,
       sets: exercise.sets,
       rest_seconds: exercise.rest_seconds,
+      kind,
       catalog_id: exercise.catalog_id,
     })
     return exercise
   }
 
-  /** Point an exercise at a library entry (for its photos), or unlink it with null. */
+  /**
+   * Point an exercise at a library entry (for its photos), or unlink it with null.
+   * Linking also takes the entry's kind, as the server does.
+   */
   function linkExercise(exerciseId: string, catalog: CatalogItem | null) {
     const found = findExercise(exerciseId)
     if (!found) return
     found.exercise.catalog_id = catalog?.id ?? null
     found.exercise.images = catalog?.images ?? []
+    if (catalog) found.exercise.kind = kindOf(catalog)
     enqueue('PATCH', `/exercises/${exerciseId}`, { catalog_id: found.exercise.catalog_id })
   }
 
@@ -158,6 +168,7 @@ export const useRoutineStore = defineStore('routine', () => {
         sets: duplicate.sets,
         notes: duplicate.notes,
         rest_seconds: duplicate.rest_seconds,
+        kind: duplicate.kind,
         catalog_id: duplicate.catalog_id,
       })
     }
@@ -233,6 +244,10 @@ export const useRoutineStore = defineStore('routine', () => {
     reorderExercises,
   }
 })
+
+function kindOf(catalog: CatalogItem): ExerciseKind {
+  return catalog.muscle_group === 'cardio' ? 'cardio' : 'strength'
+}
 
 /** Plain deep copy, stripping Vue proxies (IndexedDB and outbox need plain data). */
 function clone<T>(value: T): T {

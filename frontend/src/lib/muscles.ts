@@ -11,6 +11,7 @@ export const MUSCLE_GROUPS: { key: MuscleGroup; label: string }[] = [
   { key: 'panturrilha', label: 'Panturrilha' },
   { key: 'abdomen', label: 'Abdômen' },
   { key: 'antebraco', label: 'Antebraço' },
+  { key: 'cardio', label: 'Cardio' },
 ]
 
 export const MUSCLE_LABEL = Object.fromEntries(MUSCLE_GROUPS.map((item) => [item.key, item.label])) as Record<

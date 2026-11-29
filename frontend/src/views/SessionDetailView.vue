@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { request } from '@/lib/api'
 import { formatDuration, formatLongDate } from '@/lib/dates'
-import { formatWeight } from '@/lib/format'
+import { formatCardio, formatWeight, isCardioSet } from '@/lib/format'
 import { plateBg } from '@/lib/plates'
 import { useHistoryStore } from '@/stores/history'
 import { useSessionStore } from '@/stores/session'
@@ -97,7 +97,9 @@ function remove() {
         <ol class="flex flex-col gap-1 text-sm tabular-nums">
           <li v-for="item in exercise.sets" :key="item.set_index" class="flex items-center gap-3" :class="item.done ? 'text-fg' : 'text-faint line-through'">
             <span class="w-5 font-display text-base font-bold text-subtle">{{ item.set_index + 1 }}</span>
-            <span class="flex-1">{{ formatWeight(item.weight_kg) }} kg × {{ item.reps }}</span>
+            <span class="flex-1">
+              {{ isCardioSet(item) ? formatCardio(item) : `${formatWeight(item.weight_kg)} kg × ${item.reps}` }}
+            </span>
             <span :aria-label="item.done ? 'feita' : 'não feita'">{{ item.done ? '✓' : '–' }}</span>
           </li>
         </ol>

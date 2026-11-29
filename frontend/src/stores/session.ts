@@ -55,7 +55,7 @@ export const useSessionStore = defineStore('session', () => {
     return active.value?.done.includes(key(exerciseId, index)) ?? false
   }
 
-  /** Mark or unmark a set; marking it done starts the rest countdown. */
+  /** Mark or unmark a set; marking it done starts the rest countdown, unless the rest is 0 (e.g. cardio). */
   function toggle(exerciseId: string, index: number, restSeconds: number | null) {
     if (!active.value) return
     const item = key(exerciseId, index)
@@ -64,7 +64,8 @@ export const useSessionStore = defineStore('session', () => {
       return
     }
     active.value.done.push(item)
-    active.value.rest_ends_at = Date.now() + (restSeconds ?? DEFAULT_REST_SECONDS) * 1000
+    const rest = restSeconds ?? DEFAULT_REST_SECONDS
+    active.value.rest_ends_at = rest > 0 ? Date.now() + rest * 1000 : null
   }
 
   function extendRest(seconds: number) {
@@ -90,6 +91,8 @@ export const useSessionStore = defineStore('session', () => {
         set_index: index,
         weight_kg: item.weight_kg,
         reps: item.reps,
+        minutes: item.minutes ?? 0,
+        distance_km: item.distance_km ?? 0,
         done: current.done.includes(key(exercise.id, index)),
       })),
     )

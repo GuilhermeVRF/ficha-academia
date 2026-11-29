@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import SetRow from './SetRow.vue'
-import { formatWeight } from '@/lib/format'
+import { DEFAULT_CARDIO_SET, formatSet, sameSet } from '@/lib/format'
 import { useRoutineStore } from '@/stores/routine'
 import { useSessionStore } from '@/stores/session'
 import { useUiStore } from '@/stores/ui'
@@ -15,6 +15,7 @@ const ui = useUiStore()
 const session = useSessionStore()
 
 const isDone = (index: number) => Boolean(props.tracking) && session.isDone(props.exercise.id, index)
+const isCardio = computed(() => props.exercise.kind === 'cardio')
 
 /** Index of the last edited set, offered as the source for "apply to all". */
 const lastEdited = ref<number | null>(null)
@@ -24,7 +25,7 @@ const applySource = computed(() => {
   if (lastEdited.value === null) return null
   const source = props.exercise.sets[lastEdited.value]
   if (!source) return null
-  const differs = props.exercise.sets.some((item) => item.weight_kg !== source.weight_kg || item.reps !== source.reps)
+  const differs = props.exercise.sets.some((item) => !sameSet(item, source))
   return differs ? source : null
 })
 
@@ -35,7 +36,7 @@ function updateSet(index: number, value: SetData) {
 }
 
 function addSet() {
-  const last = props.exercise.sets.at(-1) ?? { weight_kg: 0, reps: 10 }
+  const last = props.exercise.sets.at(-1) ?? (isCardio.value ? DEFAULT_CARDIO_SET : { weight_kg: 0, reps: 10 })
   routine.setSets(props.exercise.id, [...props.exercise.sets, { ...last }])
 }
 
@@ -88,15 +89,16 @@ function applyToAll() {
         :done="isDone(index)"
         :checkable="Boolean(tracking)"
         :weight-step="ui.weightStep"
+        :kind="exercise.kind"
         @update="updateSet(index, $event)"
         @remove="removeSet(index)"
-        @toggle="session.toggle(exercise.id, index, exercise.rest_seconds)"
+        @toggle="session.toggle(exercise.id, index, isCardio ? 0 : exercise.rest_seconds)"
       />
     </div>
 
     <div class="mt-2 flex flex-wrap gap-2">
       <button type="button" class="rounded-lg px-3 py-1.5 text-sm text-muted active:bg-raised" @click="addSet">
-        + série
+        {{ isCardio ? '+ bloco' : '+ série' }}
       </button>
       <button
         v-if="applySource"
@@ -104,7 +106,7 @@ function applyToAll() {
         class="rounded-lg bg-accent/10 px-3 py-1.5 text-sm text-accent-ink active:bg-accent/20"
         @click="applyToAll"
       >
-        Aplicar {{ formatWeight(applySource.weight_kg) }}kg × {{ applySource.reps }} a todas
+        Aplicar {{ formatSet(applySource, exercise.kind) }} a todas
       </button>
     </div>
   </article>
