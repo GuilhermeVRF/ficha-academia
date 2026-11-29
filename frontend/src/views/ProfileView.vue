@@ -69,7 +69,7 @@ async function logout() {
 </script>
 
 <template>
-  <div class="pt-safe pb-nav mx-auto flex max-w-lg flex-col gap-6 px-4">
+  <div class="pt-safe pb-nav mx-auto flex max-w-lg flex-col gap-6 px-4 lg:max-w-2xl lg:px-8 lg:pt-4">
     <h1 class="pt-4 font-display text-3xl font-extrabold tracking-wide uppercase">Perfil</h1>
 
     <section v-if="auth.user" class="flex items-center gap-4 rounded-2xl bg-surface p-4">

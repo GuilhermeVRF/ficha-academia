@@ -54,7 +54,7 @@ function remove() {
 </script>
 
 <template>
-  <div class="pt-safe pb-safe mx-auto flex max-w-lg flex-col gap-4 px-4">
+  <div class="pt-safe pb-safe mx-auto flex max-w-lg flex-col gap-4 px-4 lg:max-w-4xl lg:px-8">
     <header class="flex items-center gap-2 py-3">
       <RouterLink to="/" class="-ml-2 px-2 text-2xl text-muted" aria-label="Voltar para o início">‹</RouterLink>
       <h1 class="text-sm text-subtle">{{ isNew ? 'Treino concluído' : 'Treino' }}</h1>
@@ -92,18 +92,20 @@ function remove() {
       </section>
 
       <p v-if="!detail && loadFailed" class="text-sm text-subtle">Os detalhes das séries aparecem quando houver conexão.</p>
-      <section v-for="exercise in exercises" :key="exercise.name" class="rounded-2xl bg-surface p-3">
-        <h3 class="mb-2 font-semibold">{{ exercise.name }}</h3>
-        <ol class="flex flex-col gap-1 text-sm tabular-nums">
-          <li v-for="item in exercise.sets" :key="item.set_index" class="flex items-center gap-3" :class="item.done ? 'text-fg' : 'text-faint line-through'">
-            <span class="w-5 font-display text-base font-bold text-subtle">{{ item.set_index + 1 }}</span>
-            <span class="flex-1">
-              {{ isCardioSet(item) ? formatCardio(item) : `${formatWeight(item.weight_kg)} kg × ${item.reps}` }}
-            </span>
-            <span :aria-label="item.done ? 'feita' : 'não feita'">{{ item.done ? '✓' : '–' }}</span>
-          </li>
-        </ol>
-      </section>
+      <div class="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start">
+        <section v-for="exercise in exercises" :key="exercise.name" class="rounded-2xl bg-surface p-3">
+          <h3 class="mb-2 font-semibold">{{ exercise.name }}</h3>
+          <ol class="flex flex-col gap-1 text-sm tabular-nums">
+            <li v-for="item in exercise.sets" :key="item.set_index" class="flex items-center gap-3" :class="item.done ? 'text-fg' : 'text-faint line-through'">
+              <span class="w-5 font-display text-base font-bold text-subtle">{{ item.set_index + 1 }}</span>
+              <span class="flex-1">
+                {{ isCardioSet(item) ? formatCardio(item) : `${formatWeight(item.weight_kg)} kg × ${item.reps}` }}
+              </span>
+              <span :aria-label="item.done ? 'feita' : 'não feita'">{{ item.done ? '✓' : '–' }}</span>
+            </li>
+          </ol>
+        </section>
+      </div>
 
       <RouterLink v-if="isNew" to="/" class="rounded-xl bg-accent py-3 text-center font-semibold text-on-accent">Voltar ao início</RouterLink>
       <button type="button" class="py-2 text-sm text-danger" @click="remove">Apagar este treino</button>
