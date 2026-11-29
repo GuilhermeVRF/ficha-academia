@@ -37,13 +37,21 @@ export function relativeDays(date: Date, now = new Date()) {
   return `há ${days} dias`
 }
 
-/** Consecutive weeks with at least one session, counting back from this week (or last week, if this one is still empty). */
-export function weekStreak(sessionDates: Date[], now = new Date()) {
-  const weeks = new Set(sessionDates.map((date) => dayKey(startOfWeek(date))))
+/**
+ * Consecutive weeks that reached the goal, counting back from this week
+ * (or from last week, while this one hasn't reached it yet).
+ */
+export function weekStreak(sessionDates: Date[], now = new Date(), goal = 1) {
+  const perWeek = new Map<string, number>()
+  for (const date of sessionDates) {
+    const key = dayKey(startOfWeek(date))
+    perWeek.set(key, (perWeek.get(key) ?? 0) + 1)
+  }
+  const reached = (week: Date) => (perWeek.get(dayKey(week)) ?? 0) >= goal
   let week = startOfWeek(now)
-  if (!weeks.has(dayKey(week))) week = addDays(week, -7)
+  if (!reached(week)) week = addDays(week, -7)
   let streak = 0
-  while (weeks.has(dayKey(week))) {
+  while (reached(week)) {
     streak += 1
     week = addDays(week, -7)
   }

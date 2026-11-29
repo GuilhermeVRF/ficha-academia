@@ -26,6 +26,7 @@ const metric = computed(() =>
 )
 
 // Chart.js paints on canvas, so it reads the theme tokens instead of using CSS classes.
+// Read when the chart mounts, so a theme chosen in Ajustes is picked up.
 const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 const SERIES_COLOR = token('--c-accent')
 const SURFACE = token('--c-surface')
